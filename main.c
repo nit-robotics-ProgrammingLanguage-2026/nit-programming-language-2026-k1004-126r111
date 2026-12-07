@@ -2,21 +2,27 @@
 
 int main(void)
 {
-    int x[3][3];
-    int *p = &x[0][0];
-    int a, b;
-    for (a = 0; a < 9; a++)
-    {
-        scanf("%d", p + a);
+    int matrix[3][3];
+    int row, col;
+
+    // 9個の整数を二次元配列に読み込む
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            if (scanf("%d", &matrix[row][col]) != 1)
+                return 0;
+        }
     }
-    for (a = 0; a < 3; a++)
-    {
-        for (b = 0; b < 3; b++)
-        {
-            printf("%d", *(p + b * 3 + a));
-            if (b < 2) printf(" ");
+
+    // 行と列を入れ替えて表示する
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            printf("%d", matrix[col][row]);
+
+            if (col < 2)
+                printf(" ");
         }
         printf("\n");
     }
+
     return 0;
 }
